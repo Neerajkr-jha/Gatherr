@@ -13,7 +13,7 @@ const startServer = async () => {
         console.log("MongoDB connected");
 
         app.listen(PORT, () => {
-            console.log('LOGGER v2 running');
+            console.log('LOGGER v3 running');
             console.log(`Server is running at Port ${PORT}`);
         });
 
