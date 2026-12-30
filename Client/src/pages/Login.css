@@ -1,0 +1,80 @@
+main:has(> .login-page) {
+  display:grid;
+  place-items:center;
+  padding-block:12px;
+}
+.login-page {
+  width:100%;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.login-box {
+  position:relative;
+  width:min(100%,410px);
+  min-width:0;
+  border-radius:12px;
+  padding:clamp(20px,4dvh,32px) clamp(18px,5vw,32px);
+  background:white;
+  border:1px solid #e6e3de;
+  --gap:clamp(12px,2.4dvh,20px);
+}
+.dark .login-box { background:#1c1f26; border-color:#353840 }
+.login-box header,.login-box [role=alert] { margin-bottom:var(--gap) }
+.login-form { display:grid; gap:var(--gap) }
+.login-form input:focus { border-color:#7955ef; box-shadow:0 0 0 3px #7955ef20 }
+.login-signup { margin-top:var(--gap) }
+.login-art { display:none }
+@media(max-height:680px) {
+  .login-box:has(.registration-form) { --gap:10px; padding-block:16px }
+}
+@media(min-width:1024px) and (min-height:600px) {
+  .login-art {
+    display:block;
+    position:absolute;
+    width:min(100%,960px);
+    pointer-events:none;
+  }
+  .login-art > svg { width:100%; opacity:.3 }
+  .login-art span {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    position:absolute;
+    font-size:15px;
+    font-weight:650;
+    letter-spacing:-.03em;
+    color:#1e1c23;
+    padding:14px 18px;
+    border-radius:12px;
+  }
+  .login-art span svg { font-size:26px }
+  .login-art span:nth-of-type(1) { top:15%; left:7%; background:#dfd5ff; rotate:-9deg }
+  .login-art span:nth-of-type(2) { bottom:15%; left:4%; background:#ffd5bb; rotate:7deg }
+  .login-art span:nth-of-type(3) { top:18%; right:5%; background:#ffcfe2; rotate:8deg }
+  .login-art span:nth-of-type(4) { bottom:13%; right:5%; background:#cef0dc; rotate:-6deg }
+}
+@media(max-height:620px) {
+  .login-box { padding-block:16px; --gap:10px }
+  .login-box header img { display:none }
+  .login-box h1 { font-size:24px; line-height:1.2 }
+  .login-box header p { line-height:1.35 }
+}
+@media(max-height:500px) {
+  main:has(> .login-page) { padding-block:6px }
+  .login-box { --gap:6px; padding-block:10px }
+  .login-box:not(:has(input[autocomplete="one-time-code"])) header p { display:none }
+  .login-form label { margin-bottom:2px }
+  .login-signup { margin-top:6px }
+}
+@media(max-height:500px) and (min-width:520px) {
+  .login-box { width:min(100%,560px); padding-inline:16px }
+  .login-form:has(#login-password) { grid-template-columns:1fr 1fr; column-gap:12px }
+  .login-box:has(.registration-form #name) { width:min(100%,720px) }
+  .registration-form:has(#name) { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:10px }
+  .registration-form:has(#otp) { grid-template-columns:1fr 1fr; align-items:end }
+  .registration-form [role=status] { grid-column:1/-1; padding-block:4px }
+  .registration-form:has(#otp) button { grid-column:auto; justify-content:center }
+  .registration-form:has(#otp) > div:has(input) { grid-column:1/-1 }
+  .login-form button { grid-column:1/-1 }
+}

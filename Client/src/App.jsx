@@ -12,10 +12,10 @@ import PaymentFailed from "./pages/PaymentFailed";
 function App() {
   return (
     <Router>
-      <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 transition-colors duration-200 dark:bg-[#111318] dark:text-gray-100">
+      <div className="flex min-h-dvh flex-col bg-[#faf9f6] text-[#19181c] transition-colors duration-200 dark:bg-[#111318] dark:text-gray-100">
         <Navbar />
 
-        <main className="container mx-auto grow px-4 py-4 transition-colors duration-200 sm:px-6 lg:px-1">
+        <main className="container mx-auto grow px-4 sm:px-6 lg:px-1 [&:not(:has(.homepage,.login-page))]:py-4">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/events/:id" element={<Event />} />

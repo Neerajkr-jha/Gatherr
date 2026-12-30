@@ -1,7 +1,7 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
-import { FaTicketAlt, FaArrowRight, FaBars, FaTimes } from "react-icons/fa";
+import { FaArrowRight, FaBars, FaTimes } from "react-icons/fa";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
@@ -27,29 +27,21 @@ const Navbar = () => {
     "inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 bg-white/40 px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm backdrop-blur-xl transition hover:bg-white/65 dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12]";
 
   return (
-    <nav className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="relative mx-auto w-full max-w-7xl">
-        {/* Floating glass navbar */}
-        <div className="relative rounded-full border border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300 dark:border-white/[0.12] dark:bg-[#17191f]/65 dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)]">
-          <div className="flex h-[62px] items-center justify-between gap-3 px-3 min-[480px]:h-[68px] min-[480px]:px-5 sm:px-6">
+    <nav className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#faf9f6]/95 px-4 backdrop-blur-md sm:px-6 dark:border-white/10 dark:bg-[#111318]/95">
+      <div className="relative mx-auto w-full max-w-[1180px]">
+          <div className="flex h-16 items-center justify-between gap-3 sm:h-[76px]">
             {/* Logo */}
             <Link
               to="/"
               aria-label="Gatherr home"
-              className="group flex shrink-0 items-center gap-2"
+              className="flex shrink-0 items-center text-[28px] font-bold tracking-[-0.055em]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-950 text-white shadow-sm transition-transform duration-200 group-hover:scale-105 dark:bg-white dark:text-gray-950">
-                <FaTicketAlt className="text-base" />
-              </span>
-
-              <span className="text-lg font-bold tracking-tight text-gray-950 min-[480px]:text-xl dark:text-white">
-                Gatherr<span className="text-gray-400">.</span>
-              </span>
+              <img src="/favicon.svg" alt="g" width="26" height="26" className="relative top-[6px] -mr-px" />atherr
             </Link>
 
             {/* Desktop navigation */}
             <div className="hidden items-center gap-4 md:flex lg:gap-7">
-              <Link to="/" className={navLinkClass}>
+              <Link to="/#events" className={navLinkClass}>
                 Events
               </Link>
 
@@ -109,8 +101,6 @@ const Navbar = () => {
               </button>
             </div>
           </div>
-        </div>
-
         {/* Mobile glass dropdown */}
         {menuOpen && (
           <div
@@ -119,7 +109,7 @@ const Navbar = () => {
           >
             <div className="flex flex-col gap-1">
               <Link
-                to="/"
+                to="/#events"
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-medium text-gray-800 transition hover:bg-black/5 dark:text-gray-100 dark:hover:bg-white/10"
               >
