@@ -71,7 +71,9 @@ const createEvent = async (req, res) => {
         res.status(201).json(newEvent);
     }
     catch (error) {
-        res.status(500).json({ message: 'Server error' });
+        console.error('createEvent error:', error);
+        const status = error.name === 'ValidationError' ? 400 : 500;
+        res.status(status).json({ message: error.message });
     }
 };
 

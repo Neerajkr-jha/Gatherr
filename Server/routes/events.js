@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const { protect, admin } = require("../middleware/auth.js");
-const { getAllEvents, getEventById, createEvent, updateEvent, deleteEvent } = require("../controllers/evntController.js");
+const { getAllEvents, getEventById, createEvent, updateEvent, deleteEvent } = require("../controllers/eventController.js");
 
 // get all events
 router.get("/", getAllEvents);
