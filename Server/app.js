@@ -7,6 +7,14 @@ dotenv.config();
 // Express app initialization
 const app = express();
 
+
+app.use((req, res, next) => {
+    res.on('finish', () => {
+        console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode}`);
+    });
+    next();
+});
+
 // Middleware
 app.use(cors());
 app.use(express.json());
